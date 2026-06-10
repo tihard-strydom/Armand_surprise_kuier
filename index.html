@@ -1,0 +1,402 @@
+<html lang="af" data-theme="auto">
+
+<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+			<title>🎉 Armand se Surprise kuier!</title>
+			<link rel="icon" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" sizes="192x192" href="android-chrome-192x192.png">
+<link rel="icon" sizes="512x512" href="android-chrome-512x512.png">
+
+  <style>
+      body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      background: linear-gradient(to bottom right, #264653, #2a9d8f, #84a98c);
+      overflow-x: hidden;}
+
+      .overlay {
+      background-color: rgba(0, 0, 0, 0.45);
+      padding: 50px 20px;
+      min-height: 100vh;
+      animation: fadeIn 2s ease-in-out;}
+
+      @keyframes fadeIn {
+      from {
+      opacity: 0;
+      transform: translateY(20px);}
+
+      to {
+      opacity: 1;
+      transform: translateY(0);}}
+
+      h1,
+      h2 {
+      text-align: center;
+      margin-top: 0;}
+
+      .details,
+      .gallery,
+      .map,
+      .rsvp,
+      .contact {
+      max-width: 800px;
+      margin: 40px auto;
+      background-color: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      padding: 20px;
+      border-radius: 15px;
+      animation: fadeIn 2s ease-in-out;}
+
+      p {
+      line-height: 1.7;
+      font-size: 18px;}
+
+      .rsvp button,
+      .contact button {
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto;
+      transition: all 0.3s ease;}
+
+      .rsvp button {
+      background-color: #2a9d8f;}
+
+      .rsvp button:hover {
+      background-color: #21867a;
+      transform: translateY(-2px);}
+
+      .contact button {
+      background-color: #40916c;}
+
+      .contact button:hover {
+      background-color: #2d6a4f;
+      transform: translateY(-2px);}
+
+      .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;}
+
+    .gallery-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.3s ease, filter 0.3s ease;}
+
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+      filter: brightness(1.1);}
+
+    iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+      border-radius: 15px;}
+
+      audio {
+      display: block;
+      margin: 40px auto;
+      max-width: 100%;}
+
+      footer {
+      text-align: center;
+      padding: 20px;
+      background-color: rgba(0, 0, 0, 0.45);
+      margin-top: 40px;}
+
+      .dropdown {
+      text-align: center;
+      margin-bottom: 30px;}
+
+      .dropdown select {
+      font-size: 18px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: none;
+      max-width: 100%;}
+
+      #secretMessage {
+      display: none;
+      max-width: 600px;
+      margin: 20px auto;
+      background-color: rgba(42, 157, 143, 0.25);
+      padding: 15px;
+      border-radius: 12px;
+      color: #fff;
+      text-align: center;
+      font-style: italic;}
+
+      #secretTrigger {
+      color: #8ecae6;
+      cursor: pointer;
+      user-select: none;}
+
+      .countdown-box {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: white;
+      text-align: center;
+      font-size: 20px;}
+
+      .countdown-box div {
+      background-color: rgba(0, 0, 0, 0.25);
+      padding: 15px;
+      border-radius: 10px;
+      min-width: 80px;}
+
+      @media (max-width: 768px) {
+      .overlay {
+      padding: 30px 15px;}
+
+      h1 {
+      font-size: 2rem;}
+
+      h2 {
+      font-size: 1.5rem;}
+
+      p {
+      font-size: 16px;}
+
+      .details,
+      .gallery,
+      .map,
+      .rsvp,
+      .contact {
+      margin: 20px auto;
+      padding: 15px;}
+
+      iframe {
+      height: 300px;}
+
+      .gallery-grid {
+      grid-template-columns: 1fr;}
+
+      .countdown-box {
+      gap: 10px;}
+
+      .countdown-box div {
+      min-width: 65px;
+      padding: 12px;}
+
+      .rsvp button,
+      .contact button {
+      width: 100%;
+      max-width: 300px;}}
+</style>
+  
+</head>
+
+<body>
+
+  <div class="overlay">
+    <div class="dropdown">
+      <label for="nameSelect" style="font-size: 18px;">👤 Kies jou naam: </label>
+      <select id="nameSelect" onchange="personalize()">
+        <option value="">-- Kies <strong>jou</strong> naam --</option>
+        <option value="Tihard">Tihard Strydom</option>
+        <option value="Germari">Germari Badenhorst</option>
+        <option value="Hendré">Hendré Els</option>
+        <option value="Elaine">Elaine Joubert</option>
+        <option value="Luan">Luan Fivaz</option>
+		<option value="Ané">Ané J.v Rensburg</option>
+        <option value="Tannie">Tannie Anne-Mari J.v Rensburg</option>
+      </select>
+    </div>
+
+    <h1 id="mainHeading">🎉 Armand se Surprise kuier! 🎂</h1>
+
+   <div id="countdown" class="countdown-box"></div>
+
+  <audio id="bgmusic" autoplay loop controls>
+    <source src="Porch Light.mp3" type="audio/mpeg">
+  </audio>
+
+    <div class="details">
+      <p>Jy is uitgenooi na <em>Armand se 19de Surprise Kuier!</em> 🎉 Hy verjaar op <strong>19 Junie</strong> en ons gaan die naweek spesiaal vier met 'n verrassingswegbreek na Hartbeespoort.</p>
+      <p>Ons bly by <strong>103 Choppin Straat, Hartbeespoort, 0279</strong>. Ons vertrek op <strong>Vrydag 19 Junie om 10:00</strong> en kom weer terug op <strong>Sondag 21 Junie om 10:00</strong>. Ons gaan vir <strong>twee nagte</strong> daar bly en sommer lekker kuier, ontspan en herinneringe maak.</p>
+      <p>💬 Pssst! Hierdie is ’n streng geheim... Hierdie hele naweek is ’n verrassing vir Armand en hy mag absoluut niks hiervan weet nie! 🤫 As jy hierdie uitnodiging ontvang het, is jy deel van die groep wat moet help om die geheim veilig te hou. Moenie enige leidrade gee of iets verklap nie – ons wil hê die verrassing moet perfek wees wanneer hy dit uiteindelik uitvind! 🎁🔥</p>
+      <p>Jy hoef net jouself en goeie gees saam te bring. Die belangrikste is dat ons almal daar is om Armand se 19de verjaardag onvergeetlik te maak! 😄</p>
+      <p>Asseblief RSVP voor <strong>14 Junie</strong> sodat ons alles betyds kan finaliseer en beplan.</p>
+
+	  <p style="text-align:center; font-size:14px; color:#aaa; margin-top: 10px;">
+        *Dubbel-klik op die woord <span id="secretTrigger" style="cursor: pointer; color: #888;">“Party Tyd”</span> vir inligting...🤫 </p>
+
+      <div id="secretMessage" style="display: none; text-align: center; margin-top: 10px;">
+        <p>🍻 Bring baie energie, goeie vibes en jou beste stories – hierdie gaan 'n legendariese Harties-naweek wees!</p>
+        <p>Maar onthou... Armand mag absoluut niks weet nie! 🤫🎉🔥</p>
+      </div>
+</div>
+
+    </div>
+
+    <div class="map">
+      <h2>📍 Hoe kom ek daar?</h2>
+		<p> Julle almal ry saam my vanaf Potch.</p>
+      <iframe 
+        src="https://www.google.com/maps?q=103a%20Chopin%20St%2C%20Melodie%20AH%2C%20Hartbeespoort%2C%200216&hl=af&z=14&output=embed">
+      </iframe>
+      <p><a href="https://maps.app.goo.gl/cBsA7qHRACQSXnKd8" target="_blank" style="color: #ffa;">
+          Klik hier vir Google Maps rigting</a></p>
+</div>
+
+    <div class="rsvp">
+      <h2 style="text-align: center;">✅ RSVP Hier</h2>
+<p style="text-align: center;">
+  Laat weet my asseblief of jy kan kom deur die vorm hieronder in te vul.</p>
+<p style="text-align: center;">
+  <b>Let wel:</b> Ek sal dit baie waardeer as jy kan bydra tot die verblyfkostes. 
+  Verblyf kos <b>R400 per persoon</b> vir die naweek.</p>
+
+<div style="text-align: center; margin-top: 15px;">
+    <div>Rekeningnaam: Tihard Strydom</div>
+    <div>Banknaam: Absa Bank</div>
+    <div>Rekeningnommer: 9375524017</div>
+    <div>Takkode: 632005</div>
+    <div>Rekeningtipe: SPAAR REK</div>
+    <div>Verwysing: Naam+Hart</div>
+</div>
+
+<div style="text-align: center; margin-top: 20px;">
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfPodnF4MSQrwoK38ThfA_0v-i9yKuO-9pCeGeGP04VxT01ig/viewform?usp=dialog" target="_blank">
+        <button>RSVP Nou 🎉</button>
+    </a>
+</div>
+
+    <div class="contact">
+      <h2>📞 Onseker of vrae? Kontak my!</h2>
+      <p align="center">As jy onseker is of enige vrae het oor die surprise kuier, moenie huiwer om my te kontak nie. </p>
+	  <p align="center">Klik net op die WhatsApp-knoppie hier onder:</p>
+      <a href="https://wa.me/27608935144" target="_blank" style="text-decoration: none;">
+        <button>📲 WhatsApp</button>
+      </a>
+    </div>
+
+    <div class="gallery">
+      <h2>🔥 Vibes Preview</h2>
+      <p>Net 'n voorsmakie van die tipe vibes wat jou wag! Bring die gees saam!</p>
+      <div class="gallery-grid">
+        <img src="a1.jpeg" alt="Gallery beeld 1"/>
+        <img src="a2.jpeg"alt="Gallery beeld 2"/>
+        <img src="a3.jpeg" alt="Gallery beeld 3"/>
+        <img src="a4.jpeg" alt="Gallery beeld 4"/>
+		<img src="a5.jpeg" alt="Gallery beeld 5"/>
+        <img src="a6.jpeg" alt="Gallery beeld 6"/>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy;2026 Tihard Strydom 😁 | Surprise kuier vir Armand 🎂</p>
+    </footer>
+  </div>
+
+  <script>
+  // 🎶 Stel musiekvolume op 60%
+  const music = document.getElementById("bgmusic");
+  music.volume = 0.6;
+
+  function personalize() {
+    const name = document.getElementById("nameSelect").value;
+    const heading = document.getElementById("mainHeading");
+
+    let message = "";
+    let joke = "";
+
+   switch (name) {
+  case "Tihard":
+    message = `🎉 Tihard, jy is uitgenooi na Armand se 19de Surprise Kuier in Harties! 🎂`;
+    joke = "Jy weet jy’s basically deel van die reëlspan... maar probeer tog net hierdie keer nie alles oorneem nie 😂🔥";
+    break;
+
+  case "Germari":
+    message = `🎉 Germari, jy is uitgenooi na Armand se 19de Surprise Kuier in Harties! 🎂`;
+    joke = "Jy bring altyd die vibes, so maak gereed vir ’n legendary naweek 😄✨";
+    break;
+
+  case "Hendré":
+    message = `🎉 Hendré, jy is uitgenooi na Armand se 19de Surprise Kuier in Harties! 🎂`;
+    joke = "Ons weet jy’s altyd reg vir ’n avontuur – moenie hierdie een mis nie 🌲🔥";
+    break;
+
+  case "Elaine":
+    message = `🎉 Elaine, jy is uitgenooi na Armand se 19de Surprise Kuier in Harties! 🎂`;
+    joke = "Bring jou goeie vibes – hierdie gaan ’n spesiale een wees 😄💃";
+    break;
+
+  case "Luan":
+    message = `🎉 Luan, jy is uitgenooi na Armand se 19de Surprise Kuier in Harties! 🎂`;
+    joke = "Jy’s een van sy beste vriende, so hierdie een gaan legendaries wees 🍻🔥";
+    break;
+
+  case "Ané":
+  message = `🎉 Ané, jy is uitgenooi na Armand se 19de Surprise Kuier in Harties! 🎂`;
+  joke = "Jy gaan dalk nie kan join nie, maar dankie vir jou hulp en aktiewe betrokkenheid – dit beteken regtig baie 😄✨";
+  break;
+
+case "Tannie":
+  message = `🎉 Tannie Anne-Mari, tannie is uitgenooi na Armand se 19de Surprise Kuier in Harties! 🎂`;
+  joke = "Baie dankie vir tannie se vertroue, hulp en bereidwilligheid om deel te wees van hierdie spesiale verrassing ❤️";
+  break;
+
+  default:
+    message = `🎉 Armand se 19de Surprise Kuier in Harties! 🎂`;
+    joke = "Dis alles geheim... hy mag absoluut niks weet nie 🤫🔥";
+}
+
+    heading.innerHTML = `${message}<br><small style="font-size:16px;color:#ffa;">${joke}</small>`;}
+
+     
+		const trigger = document.getElementById("secretTrigger");
+		const message = document.getElementById("secretMessage");
+
+		trigger.addEventListener("dblclick", function () {
+		// Wissel tussen wys en wegsteek
+		if (message.style.display === "none") {
+		message.style.display = "block";} else {message.style.display = "none";}});
+
+
+
+      // 🕐 Countdown funksie
+      const countdownElement = document.getElementById("countdown");
+      const targetDate = new Date("June 19, 2026 10:00:00").getTime();
+
+      function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+      countdownElement.innerHTML = "🎉 Dis tyd om Armand te surprise! 🎂";
+      return;}
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor(
+      (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+       countdownElement.innerHTML = `
+      <div><strong>${days}</strong><br>dae</div>
+      <div><strong>${hours}</strong><br>ure</div>
+      <div><strong>${minutes}</strong><br>minute</div>
+      <div><strong>${seconds}</strong><br>sekondes</div>`;}
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+	  
+</script>
+
+</body>
+</html>
